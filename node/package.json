@@ -1,0 +1,1 @@
+{"description":"Low-variance momentum bot for the predicted.gg crypto race (paper trading).","engines":{"node":">=22.18"},"name":"northstar-crypto-momentum","private":true,"scripts":{"bind":"node bind.mjs","build":"node bot.mjs build","flatten":"node bot.mjs flatten","profile":"node profile.mjs","status":"node bot.mjs status"},"type":"module","version":"1.0.0"}
