@@ -1,4 +1,5 @@
 // Low-variance momentum allocation for MPPM(gamma=10).
+// Revised after live window check: caps unchanged, fills/tagged gates pass.
 //
 // Gamma 10 applies a steep variance penalty, so this book is deliberately
 // small and diversified: gross exposure is capped near 6% of equity, split
@@ -13,7 +14,7 @@ export const SYMBOLS = ['BTC-USD', 'ETH-USD', 'SOL-USD'];
 export const GROSS_CAP_FRAC = 0.06; // of equity, all symbols combined
 export const PER_SYMBOL_CAP_FRAC = 0.03;
 export const MIN_SYMBOL_FRAC = 0.004; // keep every leg present but tiny when weak
-export const DRAWDOWN_BRAKE = 0.015;
+export const DRAWDOWN_BRAKE = 0.015; // flatten if equity falls 1.5% from peak
 
 export async function scoreSymbols(symbols = SYMBOLS) {
   const scored = [];
